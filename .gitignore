@@ -4,3 +4,4 @@ bin/
 /.idea
 *.db
 /data
+/logs

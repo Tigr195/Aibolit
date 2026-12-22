@@ -4,15 +4,21 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/Tigr195/Aibolit/internal/domain"
+	"go.uber.org/zap"
 	"net/http"
 	"strconv"
 
 	"github.com/Tigr195/Aibolit/internal/service"
 )
 
-type Handler struct{ svc *service.Service }
+type Handler struct {
+	svc *service.Service
+	log *zap.Logger
+}
 
-func New(svc *service.Service) *Handler { return &Handler{svc: svc} }
+func New(svc *service.Service, log *zap.Logger) *Handler {
+	return &Handler{svc: svc, log: log}
+}
 
 func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
@@ -20,7 +26,7 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("GET /schedules", h.listSchedules)
 	mux.HandleFunc("GET /schedule", h.getSchedule)
 	mux.HandleFunc("GET /next_takings", h.nextTakings)
-	return mux
+	return Logging(h.log)(mux)
 }
 
 type createRequest struct {

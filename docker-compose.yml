@@ -6,5 +6,10 @@ services:
     env_file:
       - .env
     volumes:
-      - ./data:/app/data
+      - aibolit_data:/app/data
+      - aibolit_logs:/app/logs
     restart: unless-stopped
+
+volumes:
+  aibolit_data:
+  aibolit_logs:
